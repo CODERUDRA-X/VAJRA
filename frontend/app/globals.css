@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0a0e14;
+  --panel: #10151f;
+  --border: #1e2633;
+  --text: #e6edf3;
+  --text-dim: #8b98a5;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+.desk { max-width: 870px; margin: auto; padding: 32px 20px 64px; }
+.desk header, .desk dl div { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; }
+.desk header { color:#77dec0; font-weight:600; }
+.desk h1 { font: 500 clamp(2.5rem,8vw,4.5rem)/1.1 Georgia,serif; margin:36px 0 24px; }
+.desk section { background:var(--panel); border:1px solid var(--border); padding:clamp(16px,4vw,32px); margin:16px 0; }
+.desk h2 { font-size:1.35rem; font-weight:600; }
+.desk h3, .desk details, .desk label { display:block; margin-top:20px; }
+.desk p { color:#b8c4d0; margin:10px 0; }
+.desk select, .desk button { padding:8px 12px; border:1px solid #567572; border-radius:4px; }
+.desk select { background:#131d28; max-width:100%; }
+.desk button { background:#89e6cd; color:#092020; font-weight:bold; margin-top:12px; cursor:pointer; }
+.desk input, .desk meter { display:block; width:100%; accent-color:#76d5b8; }
+.desk summary { cursor:pointer; color:#89e6cd; }
+.desk pre { overflow:auto; font-size:.85rem; padding:12px; background:var(--bg); }
+.desk .stage { display:grid; grid-template-columns:7rem 1fr 6rem; align-items:center; gap:8px; }
+.desk dl div { padding:8px 0; border-bottom:1px solid var(--border); }
+.desk dd { white-space:nowrap; }

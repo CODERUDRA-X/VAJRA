@@ -1,0 +1,301 @@
+{
+  "dataset_manifest": {
+    "n_transactions": 900,
+    "n_customers": 225,
+    "n_fraud": 136,
+    "n_legit": 764,
+    "measured_fraud_rate": 0.1511,
+    "pre_noise_target_rate": 0.08,
+    "label_noise_rate": 0.06,
+    "rng_seed": 42
+  },
+  "train_val_test_sizes": {
+    "train": 630,
+    "val": 135,
+    "test": 135
+  },
+  "is_subset_run": false,
+  "requested_subset_size": null,
+  "model_backend": "logistic_regression",
+  "baseline_only": {
+    "model_backend": "logistic_regression",
+    "n_test": 135,
+    "threshold": 0.5,
+    "precision": 0.8571,
+    "recall": 0.3,
+    "f1": 0.4444,
+    "roc_auc": 0.7435,
+    "pr_auc": 0.5652,
+    "confusion_matrix": {
+      "tn": 114,
+      "fp": 1,
+      "fn": 14,
+      "tp": 6
+    },
+    "test_fraud_rate": 0.1481,
+    "calibration": {
+      "method": "platt",
+      "validation_rows": 135,
+      "raw_brier": 0.15748374493040046,
+      "calibrated_brier": 0.09303297708181
+    },
+    "cost_simulation": {
+      "total_estimated_cost_inr": 140500.0,
+      "avg_cost_per_transaction_inr": 1040.74
+    }
+  },
+  "aegis_swarm_pipeline": {
+    "system_label": "AEGIS-SWARM (dev critic, non-LLM)",
+    "n_test": 135,
+    "binary_metrics_block_vs_rest": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "confusion_matrix": {
+        "tn": 115,
+        "fp": 0,
+        "fn": 15,
+        "tp": 5
+      }
+    },
+    "action_distribution": {
+      "ALLOW": 127,
+      "STEP_UP": 3,
+      "REVIEW": 0,
+      "BLOCK": 5
+    },
+    "cost_by_action_inr": {
+      "ALLOW": 130000.0,
+      "STEP_UP": 150.0,
+      "REVIEW": 0.0,
+      "BLOCK": 0.0
+    },
+    "total_estimated_cost_inr": 130150.0,
+    "avg_cost_per_transaction_inr": 964.07,
+    "rule_trigger_counts": {
+      "R1_LOW_ALLOW": 127,
+      "R6_HIGH_CONFIRMED": 4,
+      "R3_MEDIUM_STEP_UP": 3,
+      "R8_CRITICAL_DEFAULT": 1
+    },
+    "cost_model_assumptions": {
+      "fraud_miss_cost_inr": 10000.0,
+      "false_positive_cost_inr": 500.0,
+      "step_up_friction_cost_inr": 50.0,
+      "review_operational_cost_inr": 120.0,
+      "disclosure": "These are STATED ASSUMPTIONS for cost simulation, not measured real-world figures."
+    },
+    "payments": {
+      "currency": "INR",
+      "scores": {
+        "n": 135,
+        "fraud_count": 20,
+        "prevalence": 0.14814814814814814,
+        "pr_auc_average_precision": 0.5652387372243486,
+        "pr_auc_trapezoidal": 0.5590114739927987,
+        "roc_auc": 0.7434782608695653,
+        "brier": 0.09303297708181,
+        "reliability_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 68,
+            "mean_score": 0.07661964809603257,
+            "fraud_rate": 0.07352941176470588
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 45,
+            "mean_score": 0.13830066199090285,
+            "fraud_rate": 0.1111111111111111
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 12,
+            "mean_score": 0.22900561266597433,
+            "fraud_rate": 0.16666666666666666
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 3,
+            "mean_score": 0.34426973458547244,
+            "fraud_rate": 0.6666666666666666
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 2,
+            "mean_score": 0.5789589690388853,
+            "fraud_rate": 0.5
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 1,
+            "mean_score": 0.6390711780883143,
+            "fraud_rate": 1.0
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 2,
+            "mean_score": 0.7866122849406398,
+            "fraud_rate": 1.0
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 1,
+            "mean_score": 0.8254175376584196,
+            "fraud_rate": 1.0
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 1,
+            "mean_score": 0.9565449938851341,
+            "fraud_rate": 1.0
+          }
+        ],
+        "brier_reference": {
+          "training_prevalence": 0.15079365079365079,
+          "constant_brier": 0.12620727303266982,
+          "skill_vs_constant": 0.26285565921602927
+        }
+      },
+      "by_action": {
+        "ALLOW": {
+          "count": 127,
+          "fraud_gmv": 42405.36,
+          "legit_gmv": 298031.28
+        },
+        "STEP_UP": {
+          "count": 3,
+          "fraud_gmv": 32234.01,
+          "legit_gmv": 2148.1
+        },
+        "REVIEW": {
+          "count": 0,
+          "fraud_gmv": 0.0,
+          "legit_gmv": 0.0
+        },
+        "BLOCK": {
+          "count": 5,
+          "fraud_gmv": 141426.17,
+          "legit_gmv": 0.0
+        }
+      },
+      "legitimate_gmv": 300179.38,
+      "fraud_gmv": 216065.54,
+      "legitimate_blocked_gmv": 0.0,
+      "legitimate_intervened_gmv": 2148.1,
+      "legitimate_blocked_gmv_rate": 0.0,
+      "legitimate_intervention_gmv_rate": 0.0071560544898187205,
+      "legitimate_intervention_count_rate": 0.008695652173913044,
+      "released_from_baseline_block_legit_gmv": 2148.1,
+      "newly_blocked_legit_gmv": 0.0,
+      "r2_legit_gmv_skipping_challenge": 0.0,
+      "r4_legit_gmv_challenged_instead_of_blocked": 0.0,
+      "scenario": {
+        "assumptions": {
+          "step_up_prevents_fraud": 0.5,
+          "review_prevents_fraud": 0.75,
+          "step_up_loses_legitimate_sale": 0.1,
+          "review_loses_legitimate_sale": 0.15,
+          "contribution_margin": 0.2
+        },
+        "baseline_expected_loss": 46960.77,
+        "policy_expected_loss": 58565.33,
+        "expected_loss_saved": -11604.56
+      }
+    },
+    "latency_ms": {
+      "row_including_retries": {
+        "n": 135,
+        "p50": 10.676825000018653,
+        "p95": 15.083301499987554,
+        "p99": 18.124869220014258
+      },
+      "baseline": {
+        "n": 135,
+        "p50": 4.275224,
+        "p95": 8.7666218,
+        "p99": 11.300592619999994
+      },
+      "detector": {
+        "n": 135,
+        "p50": 0.027974,
+        "p95": 0.053020099999999966,
+        "p99": 0.11268449999999999
+      },
+      "investigator": {
+        "n": 135,
+        "p50": 6.184402,
+        "p95": 7.6775316,
+        "p99": 9.684225919999996
+      },
+      "critic": {
+        "n": 135,
+        "p50": 0.012376,
+        "p95": 0.0152445,
+        "p99": 0.06645787999999986
+      },
+      "policy": {
+        "n": 135,
+        "p50": 0.009268,
+        "p95": 0.011414899999999999,
+        "p99": 0.021689699999999992
+      },
+      "pipeline": {
+        "n": 135,
+        "p50": 10.6489,
+        "p95": 15.055472399999998,
+        "p99": 18.097007559999994
+      }
+    },
+    "measurement": {
+      "transport": "MCP stdio",
+      "detector": "deterministic",
+      "critic": "deterministic",
+      "scope": "sequential replay; model training, session startup and HTTP excluded",
+      "percentile_method": "linear",
+      "units": "milliseconds"
+    }
+  },
+  "recall_gap_analysis": {
+    "total_missed_fraud_cases": 15,
+    "baseline_would_also_miss": {
+      "count": 14,
+      "transaction_ids": [
+        "TXN_000739",
+        "TXN_000668",
+        "TXN_000848",
+        "TXN_000404",
+        "TXN_000501",
+        "TXN_000854",
+        "TXN_000282",
+        "TXN_000119",
+        "TXN_000554",
+        "TXN_000125",
+        "TXN_000507",
+        "TXN_000550",
+        "TXN_000591",
+        "TXN_000225"
+      ],
+      "explanation": "Score below the binary comparator threshold of 0.5."
+    },
+    "critic_deescalated_a_baseline_catch": {
+      "count": 0,
+      "transaction_ids": [],
+      "to_step_up_partial_mitigation": 0,
+      "to_allow_full_miss": 0,
+      "to_review": 0,
+      "explanation": "Above the binary comparator threshold and routed by R2, R4 or R9."
+    },
+    "other_routing_above_threshold_count": 1
+  },
+  "transaction_csv_sha256": "b22ecf6fb080a76a8f3b17c65c55e53ac13f3455fb82b181b55af6f7893907ee"
+}

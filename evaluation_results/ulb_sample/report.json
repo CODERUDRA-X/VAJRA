@@ -1,0 +1,186 @@
+{
+  "input_sha256": "0eff5c0edab2ce3b58e6981a920311b578c8643572ea7acf5f0826393de809a2",
+  "input_rows": 500,
+  "mode": "ULB native features + AEGIS gate with unavailable evidence",
+  "feature_columns": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount"
+  ],
+  "validation_scores": {
+    "n": 75,
+    "fraud_count": 1,
+    "prevalence": 0.013333333333333334,
+    "pr_auc_average_precision": 1.0,
+    "pr_auc_trapezoidal": 1.0,
+    "roc_auc": 1.0,
+    "brier": 1.2264370785543938e-05,
+    "reliability_bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.1,
+        "count": 74,
+        "mean_score": 0.0009191419200638547,
+        "fraud_rate": 0.0
+      },
+      {
+        "lower": 0.9,
+        "upper": 1.0,
+        "count": 1,
+        "mean_score": 0.9843084979673178,
+        "fraud_rate": 1.0
+      }
+    ]
+  },
+  "splits": {
+    "train": {
+      "n": 350,
+      "fraud": 8,
+      "min_time": 874.0,
+      "max_time": 121476.0
+    },
+    "validation": {
+      "n": 75,
+      "fraud": 1,
+      "min_time": 121586.0,
+      "max_time": 149137.0
+    },
+    "test": {
+      "n": 75,
+      "fraud": 1,
+      "min_time": 149668.0,
+      "max_time": 171576.0
+    }
+  },
+  "payments": {
+    "currency": "source_units",
+    "scores": {
+      "n": 75,
+      "fraud_count": 1,
+      "prevalence": 0.013333333333333334,
+      "pr_auc_average_precision": 1.0,
+      "pr_auc_trapezoidal": 1.0,
+      "roc_auc": 1.0,
+      "brier": 1.0000508727964264e-05,
+      "reliability_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 74,
+          "mean_score": 0.0005635795753890476,
+          "fraud_rate": 0.0
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 1,
+          "mean_score": 0.9738258679168729,
+          "fraud_rate": 1.0
+        }
+      ],
+      "brier_reference": {
+        "training_prevalence": 0.022857142857142857,
+        "constant_brier": 0.013246258503401359,
+        "skill_vs_constant": 0.9992450314384702
+      }
+    },
+    "by_action": {
+      "ALLOW": {
+        "count": 74,
+        "fraud_gmv": 0.0,
+        "legit_gmv": 7646.4
+      },
+      "STEP_UP": {
+        "count": 0,
+        "fraud_gmv": 0.0,
+        "legit_gmv": 0.0
+      },
+      "REVIEW": {
+        "count": 1,
+        "fraud_gmv": 0.45,
+        "legit_gmv": 0.0
+      },
+      "BLOCK": {
+        "count": 0,
+        "fraud_gmv": 0.0,
+        "legit_gmv": 0.0
+      }
+    },
+    "legitimate_gmv": 7646.4,
+    "fraud_gmv": 0.45,
+    "legitimate_blocked_gmv": 0.0,
+    "legitimate_intervened_gmv": 0.0,
+    "legitimate_blocked_gmv_rate": 0.0,
+    "legitimate_intervention_gmv_rate": 0.0,
+    "legitimate_intervention_count_rate": 0.0,
+    "released_from_baseline_block_legit_gmv": 0.0,
+    "newly_blocked_legit_gmv": 0.0,
+    "r2_legit_gmv_skipping_challenge": 0.0,
+    "r4_legit_gmv_challenged_instead_of_blocked": 0.0,
+    "scenario": {
+      "assumptions": {
+        "step_up_prevents_fraud": 0.5,
+        "review_prevents_fraud": 0.75,
+        "step_up_loses_legitimate_sale": 0.1,
+        "review_loses_legitimate_sale": 0.15,
+        "contribution_margin": 0.2
+      },
+      "baseline_expected_loss": 0.0,
+      "policy_expected_loss": 0.11,
+      "expected_loss_saved": -0.11
+    }
+  },
+  "latency_ms": {
+    "baseline": {
+      "n": 75,
+      "p50": 0.15354,
+      "p95": 0.3833061999999997,
+      "p99": 0.753832360000003
+    },
+    "contracts": {
+      "n": 75,
+      "p50": 0.011081,
+      "p95": 0.018208399999999996,
+      "p99": 0.05368034000000045
+    },
+    "policy": {
+      "n": 75,
+      "p50": 0.005244,
+      "p95": 0.008162299999999997,
+      "p99": 0.011467600000000024
+    },
+    "replay": {
+      "n": 75,
+      "p50": 0.169574,
+      "p95": 0.48471400000000003,
+      "p99": 0.787387680000003
+    }
+  },
+  "source": "https://raw.githubusercontent.com/avrulesyou/assignment4-unsupervised_deep_learning/d05055d48df19f7d0feb51b06314319c9349bb4a/creditcard_sample.csv"
+}
