@@ -1,10 +1,67 @@
-# AEGIS-SWARM · Payments risk operations
+# VAJRA
 
-AEGIS scores a payment, retrieves event-time evidence over MCP, asks a critic to challenge the detector in either direction, and applies a deterministic policy gate. The merchant API returns an auditable recommendation. The merchant owns payment execution. Built by [CODERUDRA-X](https://github.com/CODERUDRA-X) for the Razorpay Edition project.
+![VAJRA — cyan lightning and shield on a midnight-blue background](assets/vajra-banner.png)
 
-## What changed across the three releases
+<p align="center"><strong>Evidence-Gated Payment Defense</strong><br/>Calibrated risk scoring · MCP investigation · Adversarial review · Deterministic policy</p>
 
-| Measurement | Reply 1 | Reply 2 | Final |
+<p align="center"><a href="#architecture">Architecture</a> · <a href="#engineering-evidence">Engineering evidence</a> · <a href="#measured-results">Results</a> · <a href="#run-the-demo">Quick start</a> · <a href="#integrate-a-merchant">Merchant API</a></p>
+
+VAJRA evaluates a payment, retrieves the evidence available at its event time, challenges the initial assessment, and returns an auditable policy decision. Every recommendation carries the model score, evidence status, critic review, triggered rule and execution timings.
+
+Built for engineers exploring fraud controls alongside existing checkout systems, VAJRA supports merchant authentication, durable retry handling and shadow evaluation. Its operations console makes individual decisions inspectable. Its evaluation harness measures fraud ranking, calibration, payment friction and modeled monetary loss.
+
+## Architecture
+
+The workflow follows a fixed sequence. A classifier produces the probability, the detector explains it, the investigator retrieves evidence, and the critic reviews the assessment. The policy gate owns the final action.
+
+```mermaid
+flowchart TD
+    Request["Merchant transaction"] --> Auth["API key and request validation"]
+    Auth --> Retry{"Cached decision?"}
+    Retry -->|Yes| Replay["Replay original response bytes"]
+    Retry -->|No| Score["Classifier and validation-fit calibration"]
+    Score --> Detector["Detector explanation"]
+    Detector --> Investigator["Investigator"]
+    Investigator --> Pool["Persistent MCP stdio pool"]
+    Pool --> Tools["Customer, device, velocity and history tools"]
+    Tools --> Evidence["Evidence with source statuses"]
+    Evidence --> Critic["Critic review"]
+    Critic --> Gate["Deterministic policy gate"]
+    Gate --> Action["ALLOW · STEP_UP · REVIEW · BLOCK"]
+    Action --> Audit["Store response and return audit"]
+```
+
+| Component | Responsibility | Implementation |
+|---|---|---|
+| Baseline | Train preprocessing and classifier, then calibrate on a separate validation split | [baseline.py](app/models/baseline.py) |
+| Detector | Explain the model score with constrained signal references | [detector.py](app/agents/detector.py) |
+| Investigator | Retrieve evidence and identify supporting and contradicting signals | [investigator.py](app/agents/investigator.py) |
+| Critic | Challenge or confirm the assessment with validated evidence citations | [critic.py](app/agents/critic.py) |
+| Policy gate | Apply R1–R9 and emit a closed action type | [gate.py](app/policy/gate.py) |
+| Merchant boundary | Authenticate tenants and replay committed decisions | [merchant.py](app/services/merchant.py) |
+| Console | Inspect fixtures, change payment amounts and examine evidence and timings | [page.tsx](frontend/app/page.tsx) |
+
+Gemini explanations and reviews use bounded asynchronous requests with audited fallbacks. A deterministic gate makes routing reproducible for identical validated inputs. Provider-generated reviews can still vary between fresh evaluations.
+
+## Engineering evidence
+
+| Property | Implementation and observed verification |
+|---|---|
+| Event-time evidence | Historical spending uses timestamps strictly before the payment cutoff. Undated history reports its unavailable status. |
+| MCP recovery | Lifespan-managed sessions reuse subprocesses. Tests terminate a child during evidence retrieval and verify replacement. |
+| Retry consistency | Eight simultaneous identical merchant requests invoked one pipeline and received byte-identical bodies. |
+| Worker coordination | Two independent processes sharing the local ledger computed one response for the same merchant key. |
+| Tenant isolation | Evidence identifiers are namespaced. A dated snapshot was visible only to its owning tenant. |
+| Contract parity | TypeScript request, response and portfolio types are generated from Pydantic schemas. |
+| Verification | The final release recorded 40 passing backend tests, a passing Next.js build, lint and TypeScript checks, and browser interactions against FastAPI. |
+
+These results describe the verified release. Commands below reproduce the checks for subsequent changes. [Verification report](FINAL_VERIFICATION_REPORT.md)
+
+## Measured results
+
+The reference experiment uses 900 synthetic payments with a fixed 630/135/135 train, validation and test split. The test partition includes 20 fraud and 115 legitimate payments. Measurements use logistic regression, real MCP stdio and deterministic agents.
+
+| Measurement | Backend hardening | Metrics expansion | Calibrated release |
 |---|---:|---:|---:|
 | Passing backend tests | 32 | 36 | 40 |
 | Synthetic train / validation / test | 630 / 135 / 135 | same | same |
@@ -27,7 +84,9 @@ Reply 2 also ran a 500-row public ULB-format sample. Its chronological 350/75/75
 
 ## Run the demo
 
-Use Python 3.12 and Node 22 or newer. From the repository root, start the backend with the reference model. Leave merchant credentials unset for the public fixture console.
+Use Python 3.12 and Node 22 or newer. Run the commands from the repository root in Linux, macOS or WSL. The merchant retry ledger uses Linux file locks, so WSL or a Linux container is the supported path for merchant API testing on Windows. Leave merchant credentials unset for the public fixture console.
+
+The current implementation retains the `AEGIS_*` configuration prefix and some historical schema identifiers. Use the variable names shown below when running VAJRA.
 
 ```bash
 python -m venv .venv
@@ -49,6 +108,19 @@ npm start -- -H 127.0.0.1
 Set NEXT_PUBLIC_API_URL at frontend build time and FRONTEND_URL on the API for a remote demo. The production Docker target runs the API and its MCP children. Deploy the Next application separately. A configured merchant service disables both anonymous analysis routes. Use a separate fixture deployment for the public console.
 
 ## Integrate a merchant
+
+`POST /v1/evaluate-transaction` accepts the transaction and an optional `shadow_mode` boolean, defaulting to true. The complete request example is in [examples/evaluate.json](examples/evaluate.json).
+
+| Contract | Behavior |
+|---|---|
+| `X-API-Key` | Identifies the merchant using a configured token digest |
+| `Idempotency-Key` | Identifies one logical evaluation within that merchant |
+| `shadow_mode: true` | Returns the recommendation with `enforcement_action: null` |
+| `shadow_mode: false` | Returns the gate recommendation in `enforcement_action` for the caller to act on |
+| Same key, different request | Returns HTTP 409 |
+| Evidence service unavailable | Returns a retryable error |
+
+Responses include `transaction`, `detector`, `evidence`, `critic`, `decision`, `execution_mode`, `enforcement_action`, `as_of`, `point_in_time_status`, `calibration`, `latency_ms` and `evaluated_gmv_inr`. The full contract is defined in [merchant.py](app/schemas/merchant.py). Start the API and visit `/docs` to inspect its OpenAPI documentation.
 
 The following commands start a local merchant instance on port 8090. Production callers should use HTTPS. Generate the token once and provision it through your organization's secret manager. The service configuration contains its digest. Rotating a token under the same merchant ID preserves its retry ledger.
 
@@ -95,3 +167,22 @@ The evaluation JSON includes reliability bins, confusion matrices, both PR-area 
 - [Per-payment audit](evaluation_results/per_transaction_results.csv)
 - [Deterministic policy rules](app/policy/gate.py)
 - [Integration pitch, demo and outreach](MONETIZATION_AND_OUTREACH_KIT.md)
+
+## Repository guide
+
+| Path | Contents |
+|---|---|
+| `app/agents/` | Detector, investigator, critic and provider timeout handling |
+| `app/mcp/` | Stdio transport, persistent sessions and indexed evidence tools |
+| `app/policy/` | Deterministic action rules |
+| `app/models/` and `app/services/` | Training, calibration, orchestration, merchant handling and evaluation |
+| `app/schemas/` | Validated transaction and audit contracts |
+| `frontend/` | Next.js operations console |
+| `data/` | Synthetic training and demo fixtures |
+| `evaluation_results/` | Machine-readable metrics and per-transaction results |
+| `scripts/` | Public-data adapter, Gemini diagnostic and contract generator |
+| `tests/` | Pipeline, transport, metric and merchant regression checks |
+
+## Origin and authorship
+
+Created by **Shreyansh Srivastava · CODERUDRA-X**. VAJRA applies architectural lessons from the original AEGIS-SWARM project to payment-risk investigation, adversarial review and policy enforcement. It has its own product identity and evaluation scope. [Original AEGIS-SWARM project](https://github.com/CODERUDRA-X/AEGIS-SWARM) · [Author](https://github.com/CODERUDRA-X)
