@@ -216,6 +216,26 @@ def trust():
             b+=f'<text x="{x+24}" y="{y}" font-family="{SANS}" font-size="15" font-weight="800" fill="{c}">{mark}</text><text x="{x+50}" y="{y}" font-family="{SANS}" font-size="14.5" fill="{TX}">{it}</text>'
     return svg(W,H,b,"Verified versus not claimed")
 
+def lineage():
+    W,H=1280,492
+    b=f'<text x="40" y="44" font-family="{SANS}" font-size="22" font-weight="800" fill="{TX}">From crowd safety to payment risk: same DNA</text><text x="40" y="66" font-family="{SANS}" font-size="13.5" fill="{MU}">VAJRA is the fintech sibling of AEGIS-SWARM. The pattern carries over; the domain, evidence and evaluation do not.</text>'
+    # headers
+    b+=f'<rect x="40" y="94" width="500" height="54" rx="12" fill="{VI}" fill-opacity=".14" stroke="{VI}"/><text x="290" y="118" text-anchor="middle" font-family="{SANS}" font-size="18" font-weight="800" fill="#C4B5FD">AEGIS-SWARM</text><text x="290" y="137" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{MU}">consensus multi-agent crowd safety</text>'
+    b+=f'<rect x="740" y="94" width="500" height="54" rx="12" fill="{CY}" fill-opacity=".12" stroke="{CY}"/><text x="990" y="118" text-anchor="middle" font-family="{SANS}" font-size="18" font-weight="800" fill="{CY}">VAJRA</text><text x="990" y="137" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{MU}">evidence-gated payment defense</text>'
+    rows=[("Scout","senses the situation","Detector + Investigator","explains score, retrieves evidence",BL),
+          ("Risk","assesses threat level","Classifier + calibration","calibrated fraud probability",CY),
+          ("Critic","challenges the assessment","Critic","challenges or confirms, cites evidence",AM),
+          ("Commander","issues the final tier","Policy gate (R1–R9)","deterministic, closed action type",GR),
+          ("Pydantic Literal tiers","blocks hallucinated labels","Closed action type","ALLOW · STEP_UP · REVIEW · BLOCK",VI),
+          ("MCP + Next.js","tools and console","MCP stdio pool + Next.js","event-time tools, audit console",CY)]
+    for i,(a,asub,v,vsub,c) in enumerate(rows):
+        y=170+i*47
+        b+=f'<rect x="40" y="{y}" width="500" height="38" rx="9" fill="{PANEL2}" stroke="{BORDER}"/><text x="58" y="{y+24}" font-family="{SANS}" font-size="14.5" font-weight="700" fill="{TX}">{a}</text><text x="528" y="{y+24}" text-anchor="end" font-family="{SANS}" font-size="12" fill="{MU}">{asub}</text>'
+        b+=f'<rect x="740" y="{y}" width="500" height="38" rx="9" fill="{PANEL2}" stroke="{c}" stroke-opacity=".6"/><text x="758" y="{y+24}" font-family="{SANS}" font-size="14.5" font-weight="700" fill="{TX}">{v}</text><text x="1228" y="{y+24}" text-anchor="end" font-family="{SANS}" font-size="12" fill="{MU}">{vsub}</text>'
+        b+=f'<path d="M546 {y+19} H730" stroke="{c}" stroke-width="2" stroke-dasharray="5 6" marker-end="url(#arr)"><animate attributeName="stroke-dashoffset" from="0" to="-44" dur="3s" repeatCount="indefinite"/></path>'
+    b+=f'<text x="640" y="{H-14}" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{MU}">Conceptual mapping of roles. Not a code port: VAJRA has its own models, evidence and evaluation scope.</text>'
+    return svg(W,H,b,"AEGIS-SWARM to VAJRA lineage")
+
 def divider():
     W,H=1280,24
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><defs><linearGradient id="d" x1="0" x2="1"><stop offset="0" stop-color="{CY}" stop-opacity="0"/><stop offset=".5" stop-color="{CY}"/><stop offset="1" stop-color="{VI}" stop-opacity="0"/></linearGradient></defs><rect x="0" y="11" width="{W}" height="2" fill="url(#d)"/><polygon points="640,2 650,12 640,22 630,12" fill="{CY}"/></svg>'
@@ -224,10 +244,10 @@ def logo_svg():
     return svg(240,240,logo(120,118,1.35),"VAJRA logo").replace('rx="18"','rx="48"')
 
 files={"vajra-banner.svg":banner(360),"vajra-social-preview.svg":banner(640),"architecture.svg":architecture(),"stats.svg":stats(),
-"calibration.svg":calibration(),"decisions.svg":decisions(),"latency.svg":latency(),"data-split.svg":split(),"trust-boundary.svg":trust(),"divider.svg":divider(),"vajra-logo.svg":logo_svg()}
+"calibration.svg":calibration(),"decisions.svg":decisions(),"latency.svg":latency(),"data-split.svg":split(),"trust-boundary.svg":trust(),"lineage.svg":lineage(),"divider.svg":divider(),"vajra-logo.svg":logo_svg()}
 for n,c in files.items():
     open(f"{A}/{n}","w",encoding="utf-8").write(c)
-pngs={"vajra-banner":(2560,None),"vajra-social-preview":(2560,None),"architecture":(2560,None),"stats":(2560,None),"calibration":(2560,None),"decisions":(2560,None),"latency":(2560,None),"data-split":(2560,None),"trust-boundary":(2560,None),"vajra-logo":(960,None)}
+pngs={"vajra-banner":(2560,None),"vajra-social-preview":(2560,None),"architecture":(2560,None),"stats":(2560,None),"calibration":(2560,None),"decisions":(2560,None),"latency":(2560,None),"data-split":(2560,None),"trust-boundary":(2560,None),"lineage":(2560,None),"vajra-logo":(960,None)}
 for n,(w,_) in pngs.items():
     cairosvg.svg2png(url=f"{A}/{n}.svg",write_to=f"{A}/{n}.png",output_width=w)
 print(os.listdir(A))
