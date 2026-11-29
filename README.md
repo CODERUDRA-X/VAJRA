@@ -1,6 +1,6 @@
 # VAJRA
 
-![VAJRA — cyan lightning and shield on a midnight-blue background](assets/vajra-banner.png)
+![VAJRA — cyan lightning and shield on a midnight-blue background](assets/vajra-banner.png.png)
 
 <p align="center"><strong>Evidence-Gated Payment Defense</strong><br/>Calibrated risk scoring · MCP investigation · Adversarial review · Deterministic policy</p>
 
