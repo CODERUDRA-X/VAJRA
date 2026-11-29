@@ -8,6 +8,7 @@
 ![Brier](https://img.shields.io/badge/Brier_skill-%2B26.29%25-8B5CF6?style=for-the-badge&labelColor=0D1426)
 ![Mode](https://img.shields.io/badge/default_mode-shadow-34D399?style=for-the-badge&labelColor=0D1426)
 ![Evidence](https://img.shields.io/badge/evidence-synthetic-FBBF24?style=for-the-badge&labelColor=0D1426)
+[![Inspired by AEGIS-SWARM](https://img.shields.io/badge/inspired_by-AEGIS--SWARM-8B5CF6?style=for-the-badge&labelColor=0D1426)](https://github.com/CODERUDRA-X/AEGIS-SWARM)
 
 ![Python](https://img.shields.io/badge/Python-3.12-3B82F6?style=flat-square&logo=python&logoColor=white&labelColor=0D1426)
 ![FastAPI](https://img.shields.io/badge/FastAPI-API-22D3EE?style=flat-square&logo=fastapi&logoColor=white&labelColor=0D1426)
@@ -15,7 +16,7 @@
 ![MCP](https://img.shields.io/badge/MCP-stdio_pool-8B5CF6?style=flat-square&labelColor=0D1426)
 ![Gemini](https://img.shields.io/badge/Gemini-optional-3B82F6?style=flat-square&logo=googlegemini&logoColor=white&labelColor=0D1426)
 
-**[Architecture](#-architecture)** · **[Decision ladder](#-the-decision-ladder)** · **[Results](#-measured-results)** · **[Quick start](#-quick-start)** · **[Merchant API](#-integrate-a-merchant)** · **[Trust boundary](#-trust-boundary)**
+**[Lineage](#-born-from-aegis-swarm)** · **[Architecture](#-architecture)** · **[Decision ladder](#-the-decision-ladder)** · **[Results](#-measured-results)** · **[Quick start](#-quick-start)** · **[Merchant API](#-integrate-a-merchant)** · **[Trust boundary](#-trust-boundary)**
 
 </div>
 
@@ -30,6 +31,14 @@ VAJRA evaluates a payment, retrieves the evidence **available at that payment's 
 It is built for engineers exploring fraud controls **alongside** existing checkout systems: merchant authentication, durable retry handling and **shadow-first** evaluation are included. An operations console makes each decision inspectable, and an evaluation harness measures fraud ranking, calibration, payment friction and modeled monetary loss.
 
 <img src="assets/stats.svg" alt="Key numbers" width="100%"/>
+
+## 🧬 Born from AEGIS-SWARM
+
+VAJRA is the **fintech sibling of [AEGIS-SWARM](https://github.com/CODERUDRA-X/AEGIS-SWARM)**, my consensus-driven multi-agent crowd safety system. AEGIS-SWARM runs a Scout → Risk → Critic → Commander pipeline over MCP tools, with Pydantic `Literal` schemas to stop hallucinated threat tiers. VAJRA takes those lessons and re-applies them to **payment risk**: sense, score, challenge, then let a deterministic authority decide.
+
+<img src="assets/lineage.svg" alt="AEGIS-SWARM to VAJRA lineage" width="100%"/>
+
+What changed on purpose: a calibrated classifier replaces a heuristic risk agent, evidence is **event-time safe**, retries are idempotent per merchant, and the final authority is a **deterministic gate** rather than an agent. VAJRA has its own evaluation scope and makes no claim to share code or results with its predecessor.
 
 ## 🧭 Why it is different
 
@@ -319,7 +328,7 @@ The evaluation JSON includes reliability bins, confusion matrices, both PR-area 
 
 **Created by [Shreyansh Srivastava](https://github.com/CODERUDRA-X) · CODERUDRA-X**
 
-VAJRA applies architectural lessons from the original [AEGIS-SWARM](https://github.com/CODERUDRA-X/AEGIS-SWARM) project to payment-risk investigation, adversarial review and policy enforcement. It has its own product identity and evaluation scope.
+Inspired by [AEGIS-SWARM](https://github.com/CODERUDRA-X/AEGIS-SWARM), VAJRA is its fintech counterpart: the same multi-agent, evidence-first philosophy applied to payment-risk investigation, adversarial review and policy enforcement. It has its own product identity and evaluation scope.
 
 <sub>Assets regenerate with <code>python scripts/build_readme_assets.py</code></sub>
 
