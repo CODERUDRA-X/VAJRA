@@ -45,3 +45,5 @@ __pycache__/
 *.png
 frontend/node_modules/
 frontend/.next/
+
+MONETIZATION_AND_OUTREACH_KIT.md
