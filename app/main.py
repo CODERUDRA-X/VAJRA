@@ -7,7 +7,10 @@ from collections import OrderedDict, deque
 from contextlib import AsyncExitStack, asynccontextmanager
 from pathlib import Path
 
+import hashlib
+
 from fastapi import Depends, Header, Response
+from fastapi.responses import JSONResponse
 from fastapi.security import APIKeyHeader
 from app.schemas.merchant import EvaluateRequest, PipelineResponse, PortfolioMetrics
 from app.services.merchant import MerchantStore, scoped_id
@@ -16,6 +19,7 @@ import httpx
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.integrations import razorpay_webhook as rzp
 from app.mcp.client import EvidencePool, EvidenceUnavailable, USE_REAL_MCP
 from app.models.baseline import load_model, train_baseline
 from app.schemas.transaction import Transaction
@@ -71,6 +75,12 @@ async def lifespan(app):
         os.getenv("AEGIS_STATE_DIR", str(Path.home() / ".aegis")))
     if os.getenv("AEGIS_EVIDENCE_DIR") and not app.state.merchants.keys:
         raise ValueError("Private evidence directory requires merchant authentication")
+    app.state.razorpay_secrets = rzp.parse_webhook_secrets(
+        os.getenv("AEGIS_RAZORPAY_WEBHOOK_SECRETS", "{}"), app.state.merchants.keys)
+    shadow_flag = os.getenv("AEGIS_RAZORPAY_SHADOW_MODE", "true").strip().lower()
+    if shadow_flag not in {"true", "false"}:
+        raise ValueError("AEGIS_RAZORPAY_SHADOW_MODE must be true or false")
+    app.state.razorpay_shadow = shadow_flag == "true"
     app.state.window = RateWindow()
     capacity = int(os.getenv("AEGIS_API_CONCURRENCY", "16"))
     if not 1 <= capacity <= 256:
@@ -161,6 +171,47 @@ async def evaluate_transaction(request: Request, payload: EvaluateRequest,
     body, replayed = await state.merchants.evaluate(merchant, idempotency_key, payload.model_dump(mode="json"), compute)
     return Response(body, media_type="application/json", headers={"Idempotency-Replayed": str(replayed).lower(),
                                                                  "Cache-Control": "no-store"})
+
+
+@app.post("/v1/webhooks/razorpay/{merchant_id}")
+async def razorpay_webhook(request: Request, merchant_id: str,
+                           signature: str | None = Header(default=None, alias="X-Razorpay-Signature"),
+                           event_id: str | None = Header(default=None, alias="X-Razorpay-Event-Id")):
+    state = request.app.state
+    declared = request.headers.get("content-length", "")
+    if declared.isdigit() and int(declared) > rzp.MAX_BODY_BYTES:
+        raise HTTPException(413, "Webhook body too large")
+    raw_body = await request.body()  # exact bytes, read BEFORE any JSON decoding
+    if len(raw_body) > rzp.MAX_BODY_BYTES:
+        raise HTTPException(413, "Webhook body too large")
+    secret = state.razorpay_secrets.get(merchant_id)
+    # Always run the constant-time check so unknown merchants and bad signatures are indistinguishable.
+    valid = rzp.verify_signature(secret or "unconfigured-merchant", raw_body, signature)
+    if secret is None or not valid:
+        raise HTTPException(401, "Invalid webhook signature")
+    state.window.check((merchant_id, "razorpay"), 240)
+    if not event_id or not rzp.EVENT_ID_PATTERN.fullmatch(event_id):
+        raise HTTPException(400, "A valid X-Razorpay-Event-Id header is required")
+    try:
+        txn, defaulted = rzp.map_event(rzp.parse_event(raw_body))
+    except rzp.Ignored as ignored:
+        return JSONResponse({"status": "ignored", "reason": ignored.reason}, headers={"Cache-Control": "no-store"})
+    except rzp.Malformed as exc:
+        raise HTTPException(422, f"Malformed Razorpay payload: {exc}") from exc
+    shadow = state.razorpay_shadow
+    fingerprint = {"source": "razorpay", "event_id": event_id,
+                   "raw_body_sha256": hashlib.sha256(raw_body).hexdigest()}
+
+    async def compute():
+        if state.capacity.locked():
+            raise HTTPException(503, "Analysis capacity reached", headers={"Retry-After": "1"})
+        async with state.capacity:
+            return await analyze(state, txn, True, shadow, merchant_id)
+
+    body, replayed = await state.merchants.evaluate(merchant_id, "rzp:" + event_id, fingerprint, compute)
+    return Response(body, media_type="application/json",
+                    headers={"Idempotency-Replayed": str(replayed).lower(), "Cache-Control": "no-store",
+                             "X-Vajra-Defaulted-Fields": ",".join(defaulted)})
 
 
 @app.get("/api/health")

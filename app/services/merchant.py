@@ -1,5 +1,6 @@
-"""Single-host durable decision replay. Workers must share a private local volume."""
+"""Single-host durable decision replay. Workers must share a private local volume (Linux in production)."""
 import asyncio
+import errno
 import hashlib
 import hmac
 import json
@@ -11,6 +12,35 @@ from contextlib import closing
 from pathlib import Path
 
 from fastapi import HTTPException
+
+
+def _lock_nonblocking(handle):
+    """Exclusive, non-blocking lock on an open file. Raises BlockingIOError while another holder has it.
+
+    Linux/macOS use flock. Windows has no fcntl, so it takes a 1-byte msvcrt lock (development use)."""
+    try:
+        import fcntl
+    except ImportError:
+        import msvcrt
+        try:
+            handle.seek(0)
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError as exc:
+            if exc.errno in (errno.EACCES, errno.EDEADLK, errno.EAGAIN):
+                raise BlockingIOError(exc.errno, "lock busy") from exc
+            raise
+        return
+    fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
+def _unlock(handle):
+    """flock is released on close; Windows byte-range locks must be released explicitly first."""
+    try:
+        import fcntl  # noqa: F401
+    except ImportError:
+        import msvcrt
+        handle.seek(0)
+        msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
 
 
 def digest(value):
@@ -57,30 +87,32 @@ class MerchantStore:
             db.execute("INSERT INTO decisions VALUES (?,?,?,?)", (merchant, key, fingerprint, body))
 
     async def evaluate(self, merchant, key, payload, compute):
-        import fcntl  # Deployment target is Linux.
         fingerprint = digest(json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False))
         stripe = digest(json.dumps([merchant, key]))[:2]
         with (self.directory / ("stripe-" + stripe)).open("a") as lock:
             deadline = time.monotonic() + 30
             while True:
                 try:
-                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    _lock_nonblocking(lock)
                     break
                 except BlockingIOError:
                     if time.monotonic() >= deadline:
                         raise HTTPException(503, "Evaluation pending", headers={"Retry-After": "1"})
                     await asyncio.sleep(0.025)
-            cached = await asyncio.to_thread(self.read, merchant, key)
-            if cached:
-                if cached[0] != fingerprint:
-                    raise HTTPException(409, "Idempotency key already used with different input")
-                return cached[1], True
-            body = (await compute()).model_dump_json().encode()
-            # Finish the commit before releasing the OS lock, even on request cancellation.
-            task = asyncio.create_task(asyncio.to_thread(self.save, merchant, key, fingerprint, body))
             try:
-                await asyncio.shield(task)
-            except asyncio.CancelledError:
-                await task
-                raise
-            return body, False
+                cached = await asyncio.to_thread(self.read, merchant, key)
+                if cached:
+                    if cached[0] != fingerprint:
+                        raise HTTPException(409, "Idempotency key already used with different input")
+                    return cached[1], True
+                body = (await compute()).model_dump_json().encode()
+                # Finish the commit before releasing the OS lock, even on request cancellation.
+                task = asyncio.create_task(asyncio.to_thread(self.save, merchant, key, fingerprint, body))
+                try:
+                    await asyncio.shield(task)
+                except asyncio.CancelledError:
+                    await task
+                    raise
+                return body, False
+            finally:
+                _unlock(lock)

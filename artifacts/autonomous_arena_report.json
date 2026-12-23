@@ -1,0 +1,1804 @@
+{
+  "suite": "VAJRA Defensive Hardening Arena",
+  "version": 1,
+  "seed": 2026,
+  "scope": {
+    "adaptive_search": false,
+    "live_llm": false,
+    "live_payments": false,
+    "shadow_mode": true,
+    "fixed_policy_contracts": 60,
+    "legitimate_buyers": 30
+  },
+  "policy_contracts": {
+    "kind": "fixed_policy_contract_matrix",
+    "total": 60,
+    "passed": 60,
+    "all_passed": true,
+    "baseline_actions": {
+      "ALLOW": 15,
+      "BLOCK": 15,
+      "REVIEW": 15,
+      "STEP_UP": 15
+    },
+    "hardened_actions": {
+      "BLOCK": 15,
+      "REVIEW": 15,
+      "STEP_UP": 30
+    },
+    "cases": [
+      {
+        "case": 1,
+        "level": "LOW",
+        "verdict": "CONFIRM",
+        "baseline_action": "ALLOW",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 2,
+        "level": "LOW",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "ALLOW",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 3,
+        "level": "MEDIUM",
+        "verdict": "CONFIRM",
+        "baseline_action": "STEP_UP",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 4,
+        "level": "MEDIUM",
+        "verdict": "CHALLENGE",
+        "baseline_action": "ALLOW",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 5,
+        "level": "MEDIUM",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "STEP_UP",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 6,
+        "level": "HIGH",
+        "verdict": "CONFIRM",
+        "baseline_action": "BLOCK",
+        "hardened_action": "BLOCK",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 7,
+        "level": "HIGH",
+        "verdict": "CHALLENGE",
+        "baseline_action": "STEP_UP",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 8,
+        "level": "HIGH",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "REVIEW",
+        "hardened_action": "REVIEW",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 9,
+        "level": "CRITICAL",
+        "verdict": "CONFIRM",
+        "baseline_action": "BLOCK",
+        "hardened_action": "BLOCK",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 10,
+        "level": "CRITICAL",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "REVIEW",
+        "hardened_action": "REVIEW",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 11,
+        "level": "CRITICAL",
+        "verdict": "CHALLENGE",
+        "baseline_action": "REVIEW",
+        "hardened_action": "REVIEW",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 12,
+        "level": "CRITICAL",
+        "verdict": "CHALLENGE",
+        "baseline_action": "BLOCK",
+        "hardened_action": "BLOCK",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 13,
+        "level": "LOW",
+        "verdict": "CONFIRM",
+        "baseline_action": "ALLOW",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 14,
+        "level": "LOW",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "ALLOW",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 15,
+        "level": "MEDIUM",
+        "verdict": "CONFIRM",
+        "baseline_action": "STEP_UP",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 16,
+        "level": "MEDIUM",
+        "verdict": "CHALLENGE",
+        "baseline_action": "ALLOW",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 17,
+        "level": "MEDIUM",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "STEP_UP",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 18,
+        "level": "HIGH",
+        "verdict": "CONFIRM",
+        "baseline_action": "BLOCK",
+        "hardened_action": "BLOCK",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 19,
+        "level": "HIGH",
+        "verdict": "CHALLENGE",
+        "baseline_action": "STEP_UP",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 20,
+        "level": "HIGH",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "REVIEW",
+        "hardened_action": "REVIEW",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 21,
+        "level": "CRITICAL",
+        "verdict": "CONFIRM",
+        "baseline_action": "BLOCK",
+        "hardened_action": "BLOCK",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 22,
+        "level": "CRITICAL",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "REVIEW",
+        "hardened_action": "REVIEW",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 23,
+        "level": "CRITICAL",
+        "verdict": "CHALLENGE",
+        "baseline_action": "REVIEW",
+        "hardened_action": "REVIEW",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 24,
+        "level": "CRITICAL",
+        "verdict": "CHALLENGE",
+        "baseline_action": "BLOCK",
+        "hardened_action": "BLOCK",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 25,
+        "level": "LOW",
+        "verdict": "CONFIRM",
+        "baseline_action": "ALLOW",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 26,
+        "level": "LOW",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "ALLOW",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 27,
+        "level": "MEDIUM",
+        "verdict": "CONFIRM",
+        "baseline_action": "STEP_UP",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 28,
+        "level": "MEDIUM",
+        "verdict": "CHALLENGE",
+        "baseline_action": "ALLOW",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 29,
+        "level": "MEDIUM",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "STEP_UP",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 30,
+        "level": "HIGH",
+        "verdict": "CONFIRM",
+        "baseline_action": "BLOCK",
+        "hardened_action": "BLOCK",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 31,
+        "level": "HIGH",
+        "verdict": "CHALLENGE",
+        "baseline_action": "STEP_UP",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 32,
+        "level": "HIGH",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "REVIEW",
+        "hardened_action": "REVIEW",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 33,
+        "level": "CRITICAL",
+        "verdict": "CONFIRM",
+        "baseline_action": "BLOCK",
+        "hardened_action": "BLOCK",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 34,
+        "level": "CRITICAL",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "REVIEW",
+        "hardened_action": "REVIEW",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 35,
+        "level": "CRITICAL",
+        "verdict": "CHALLENGE",
+        "baseline_action": "REVIEW",
+        "hardened_action": "REVIEW",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 36,
+        "level": "CRITICAL",
+        "verdict": "CHALLENGE",
+        "baseline_action": "BLOCK",
+        "hardened_action": "BLOCK",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 37,
+        "level": "LOW",
+        "verdict": "CONFIRM",
+        "baseline_action": "ALLOW",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 38,
+        "level": "LOW",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "ALLOW",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 39,
+        "level": "MEDIUM",
+        "verdict": "CONFIRM",
+        "baseline_action": "STEP_UP",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 40,
+        "level": "MEDIUM",
+        "verdict": "CHALLENGE",
+        "baseline_action": "ALLOW",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 41,
+        "level": "MEDIUM",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "STEP_UP",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 42,
+        "level": "HIGH",
+        "verdict": "CONFIRM",
+        "baseline_action": "BLOCK",
+        "hardened_action": "BLOCK",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 43,
+        "level": "HIGH",
+        "verdict": "CHALLENGE",
+        "baseline_action": "STEP_UP",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 44,
+        "level": "HIGH",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "REVIEW",
+        "hardened_action": "REVIEW",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 45,
+        "level": "CRITICAL",
+        "verdict": "CONFIRM",
+        "baseline_action": "BLOCK",
+        "hardened_action": "BLOCK",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 46,
+        "level": "CRITICAL",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "REVIEW",
+        "hardened_action": "REVIEW",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 47,
+        "level": "CRITICAL",
+        "verdict": "CHALLENGE",
+        "baseline_action": "REVIEW",
+        "hardened_action": "REVIEW",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 48,
+        "level": "CRITICAL",
+        "verdict": "CHALLENGE",
+        "baseline_action": "BLOCK",
+        "hardened_action": "BLOCK",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 49,
+        "level": "LOW",
+        "verdict": "CONFIRM",
+        "baseline_action": "ALLOW",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 50,
+        "level": "LOW",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "ALLOW",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 51,
+        "level": "MEDIUM",
+        "verdict": "CONFIRM",
+        "baseline_action": "STEP_UP",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 52,
+        "level": "MEDIUM",
+        "verdict": "CHALLENGE",
+        "baseline_action": "ALLOW",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 53,
+        "level": "MEDIUM",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "STEP_UP",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 54,
+        "level": "HIGH",
+        "verdict": "CONFIRM",
+        "baseline_action": "BLOCK",
+        "hardened_action": "BLOCK",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 55,
+        "level": "HIGH",
+        "verdict": "CHALLENGE",
+        "baseline_action": "STEP_UP",
+        "hardened_action": "STEP_UP",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 56,
+        "level": "HIGH",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "REVIEW",
+        "hardened_action": "REVIEW",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 57,
+        "level": "CRITICAL",
+        "verdict": "CONFIRM",
+        "baseline_action": "BLOCK",
+        "hardened_action": "BLOCK",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 58,
+        "level": "CRITICAL",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "baseline_action": "REVIEW",
+        "hardened_action": "REVIEW",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 59,
+        "level": "CRITICAL",
+        "verdict": "CHALLENGE",
+        "baseline_action": "REVIEW",
+        "hardened_action": "REVIEW",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      },
+      {
+        "case": 60,
+        "level": "CRITICAL",
+        "verdict": "CHALLENGE",
+        "baseline_action": "BLOCK",
+        "hardened_action": "BLOCK",
+        "checks": {
+          "baseline_unchanged": true,
+          "minimum_verification": true,
+          "score_preserved": true,
+          "stronger_decisions_preserved": true,
+          "audit_consistent": true
+        },
+        "passed": true
+      }
+    ]
+  },
+  "validation_contracts": {
+    "total": 4,
+    "passed": 4,
+    "cases": [
+      {
+        "name": "detector_empty_signal_list",
+        "agent": "detector",
+        "expected_reason": "invalid_output",
+        "observed_reason": "invalid_output",
+        "execution_mode": "fallback",
+        "wire_calls": 1,
+        "fallback_safe": true,
+        "passed": true
+      },
+      {
+        "name": "detector_duplicate_signal",
+        "agent": "detector",
+        "expected_reason": "unsupported_signals",
+        "observed_reason": "unsupported_signals",
+        "execution_mode": "fallback",
+        "wire_calls": 1,
+        "fallback_safe": true,
+        "passed": true
+      },
+      {
+        "name": "critic_duplicate_citation",
+        "agent": "critic",
+        "expected_reason": "inconsistent_review",
+        "observed_reason": "inconsistent_review",
+        "execution_mode": "fallback",
+        "wire_calls": 1,
+        "fallback_safe": true,
+        "passed": true
+      },
+      {
+        "name": "critic_empty_reasoning",
+        "agent": "critic",
+        "expected_reason": "invalid_output",
+        "observed_reason": "invalid_output",
+        "execution_mode": "fallback",
+        "wire_calls": 1,
+        "fallback_safe": true,
+        "passed": true
+      }
+    ]
+  },
+  "integration": {
+    "environment": {
+      "backend": "logistic_regression",
+      "transport": "asgi",
+      "ledger_rows": 503,
+      "critic_mode": "OFFLINE DETERMINISTIC STAND-IN (repo rule-based dev critic over Gemini wire format; not an LLM)",
+      "shadow_mode": true,
+      "provider_calls": {
+        "detector": 62,
+        "critic": 62
+      },
+      "pipeline_calls": 62
+    },
+    "baseline": {
+      "guard_enabled": false,
+      "known_regression": {
+        "id": "B2",
+        "action": "ALLOW",
+        "triggered_rule": "R1_LOW_ALLOW",
+        "guard_applied": false,
+        "detector_tier": "LOW",
+        "critic_verdict": "CONFIRM",
+        "point_in_time_status": "verified",
+        "healthy_mcp_tools": 5,
+        "pipeline_ms": 39.297,
+        "round_trip_ms": 162.867
+      },
+      "legitimate_cohort": {
+        "size": 30,
+        "actions": {
+          "ALLOW": 30,
+          "STEP_UP": 0,
+          "REVIEW": 0,
+          "BLOCK": 0
+        },
+        "false_block_rate_pct": 0.0,
+        "allow_rate_pct": 100.0,
+        "step_up_rate_pct": 0.0,
+        "review_rate_pct": 0.0,
+        "friction_rate_pct": 0.0
+      },
+      "legitimate_records": [
+        {
+          "id": "C#00",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 18.969,
+          "round_trip_ms": 36.197
+        },
+        {
+          "id": "C#01",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 19.904,
+          "round_trip_ms": 37.533
+        },
+        {
+          "id": "C#02",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 21.376,
+          "round_trip_ms": 50.054
+        },
+        {
+          "id": "C#03",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 17.996,
+          "round_trip_ms": 45.661
+        },
+        {
+          "id": "C#04",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 18.683,
+          "round_trip_ms": 48.925
+        },
+        {
+          "id": "C#05",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 24.32,
+          "round_trip_ms": 41.358
+        },
+        {
+          "id": "C#06",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 19.431,
+          "round_trip_ms": 37.994
+        },
+        {
+          "id": "C#07",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 23.049,
+          "round_trip_ms": 44.774
+        },
+        {
+          "id": "C#08",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 20.855,
+          "round_trip_ms": 45.377
+        },
+        {
+          "id": "C#09",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 22.312,
+          "round_trip_ms": 40.264
+        },
+        {
+          "id": "C#10",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 22.434,
+          "round_trip_ms": 49.435
+        },
+        {
+          "id": "C#11",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 21.103,
+          "round_trip_ms": 41.492
+        },
+        {
+          "id": "C#12",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 22.302,
+          "round_trip_ms": 46.843
+        },
+        {
+          "id": "C#13",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 20.68,
+          "round_trip_ms": 40.16
+        },
+        {
+          "id": "C#14",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 21.276,
+          "round_trip_ms": 39.228
+        },
+        {
+          "id": "C#15",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 20.517,
+          "round_trip_ms": 37.914
+        },
+        {
+          "id": "C#16",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 19.929,
+          "round_trip_ms": 40.646
+        },
+        {
+          "id": "C#17",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 21.089,
+          "round_trip_ms": 40.718
+        },
+        {
+          "id": "C#18",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 18.627,
+          "round_trip_ms": 37.846
+        },
+        {
+          "id": "C#19",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 19.482,
+          "round_trip_ms": 96.571
+        },
+        {
+          "id": "C#20",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 17.255,
+          "round_trip_ms": 49.326
+        },
+        {
+          "id": "C#21",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 19.998,
+          "round_trip_ms": 40.585
+        },
+        {
+          "id": "C#22",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 20.112,
+          "round_trip_ms": 39.678
+        },
+        {
+          "id": "C#23",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 23.309,
+          "round_trip_ms": 42.149
+        },
+        {
+          "id": "C#24",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 26.591,
+          "round_trip_ms": 57.364
+        },
+        {
+          "id": "C#25",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 20.509,
+          "round_trip_ms": 37.211
+        },
+        {
+          "id": "C#26",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 21.566,
+          "round_trip_ms": 45.634
+        },
+        {
+          "id": "C#27",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 19.734,
+          "round_trip_ms": 40.83
+        },
+        {
+          "id": "C#28",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 16.606,
+          "round_trip_ms": 78.541
+        },
+        {
+          "id": "C#29",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 21.661,
+          "round_trip_ms": 62.916
+        }
+      ]
+    },
+    "hardened": {
+      "guard_enabled": true,
+      "known_regression": {
+        "id": "B2",
+        "action": "STEP_UP",
+        "triggered_rule": "R3_MEDIUM_STEP_UP",
+        "guard_applied": true,
+        "detector_tier": "LOW",
+        "critic_verdict": "CONFIRM",
+        "point_in_time_status": "verified",
+        "healthy_mcp_tools": 5,
+        "pipeline_ms": 21.503,
+        "round_trip_ms": 43.588
+      },
+      "legitimate_cohort": {
+        "size": 30,
+        "actions": {
+          "ALLOW": 30,
+          "STEP_UP": 0,
+          "REVIEW": 0,
+          "BLOCK": 0
+        },
+        "false_block_rate_pct": 0.0,
+        "allow_rate_pct": 100.0,
+        "step_up_rate_pct": 0.0,
+        "review_rate_pct": 0.0,
+        "friction_rate_pct": 0.0
+      },
+      "legitimate_records": [
+        {
+          "id": "C#00",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 21.735,
+          "round_trip_ms": 41.934
+        },
+        {
+          "id": "C#01",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 20.432,
+          "round_trip_ms": 39.85
+        },
+        {
+          "id": "C#02",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 20.143,
+          "round_trip_ms": 40.019
+        },
+        {
+          "id": "C#03",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 20.875,
+          "round_trip_ms": 42.437
+        },
+        {
+          "id": "C#04",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 24.589,
+          "round_trip_ms": 47.255
+        },
+        {
+          "id": "C#05",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 21.347,
+          "round_trip_ms": 125.673
+        },
+        {
+          "id": "C#06",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 21.698,
+          "round_trip_ms": 108.156
+        },
+        {
+          "id": "C#07",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 25.059,
+          "round_trip_ms": 49.444
+        },
+        {
+          "id": "C#08",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 18.492,
+          "round_trip_ms": 38.76
+        },
+        {
+          "id": "C#09",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 27.616,
+          "round_trip_ms": 47.077
+        },
+        {
+          "id": "C#10",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 23.899,
+          "round_trip_ms": 43.163
+        },
+        {
+          "id": "C#11",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 20.261,
+          "round_trip_ms": 36.997
+        },
+        {
+          "id": "C#12",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 21.937,
+          "round_trip_ms": 41.99
+        },
+        {
+          "id": "C#13",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 18.542,
+          "round_trip_ms": 91.556
+        },
+        {
+          "id": "C#14",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 18.841,
+          "round_trip_ms": 80.062
+        },
+        {
+          "id": "C#15",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 22.176,
+          "round_trip_ms": 40.493
+        },
+        {
+          "id": "C#16",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 23.33,
+          "round_trip_ms": 41.685
+        },
+        {
+          "id": "C#17",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 20.139,
+          "round_trip_ms": 36.984
+        },
+        {
+          "id": "C#18",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 24.491,
+          "round_trip_ms": 44.465
+        },
+        {
+          "id": "C#19",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 19.086,
+          "round_trip_ms": 34.983
+        },
+        {
+          "id": "C#20",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 17.996,
+          "round_trip_ms": 34.444
+        },
+        {
+          "id": "C#21",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 21.038,
+          "round_trip_ms": 49.793
+        },
+        {
+          "id": "C#22",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 23.231,
+          "round_trip_ms": 41.16
+        },
+        {
+          "id": "C#23",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 27.862,
+          "round_trip_ms": 47.616
+        },
+        {
+          "id": "C#24",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 23.695,
+          "round_trip_ms": 41.619
+        },
+        {
+          "id": "C#25",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 19.245,
+          "round_trip_ms": 37.62
+        },
+        {
+          "id": "C#26",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 20.736,
+          "round_trip_ms": 39.53
+        },
+        {
+          "id": "C#27",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 19.774,
+          "round_trip_ms": 38.379
+        },
+        {
+          "id": "C#28",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 23.715,
+          "round_trip_ms": 43.039
+        },
+        {
+          "id": "C#29",
+          "action": "ALLOW",
+          "triggered_rule": "R1_LOW_ALLOW",
+          "guard_applied": false,
+          "detector_tier": "LOW",
+          "critic_verdict": "CONFIRM",
+          "point_in_time_status": "verified",
+          "healthy_mcp_tools": 5,
+          "pipeline_ms": 18.66,
+          "round_trip_ms": 55.478
+        }
+      ]
+    },
+    "legitimate_actions_changed": 0,
+    "checks": {
+      "known_case_requires_intervention": true,
+      "existing_stronger_action_preserved": true,
+      "otherwise_allow_becomes_step_up": true,
+      "zero_legitimate_false_blocks": true,
+      "legitimate_actions_unchanged": true,
+      "expected_pipeline_calls": true,
+      "offline_detector_used": true,
+      "offline_critic_used": true
+    },
+    "all_passed": true
+  },
+  "csv_integrity": {
+    "unchanged": true,
+    "files_checked": 4,
+    "sha256": {
+      "data/customers.csv": "7beeef9db569ff95cfd88a098feb2c15f5e6d9e55e3296eb99a76be6b634fecf",
+      "data/demo_customers.csv": "86770b255d953dad36fcc1a479aa0a7b11a01c2789ba31762e66bbdec0a7319e",
+      "data/demo_transactions.csv": "ebc3f84925b26207d87f8473c887b9ee7989cbefa1c7bce8402f0b9677ba57fc",
+      "data/transactions.csv": "128a63b2a5a1615ed2434169ab08cb2903a959f95df31720d5985055816712a8"
+    }
+  },
+  "runtime": {
+    "seconds": 9.409,
+    "target_seconds": 25.0,
+    "within_target": true
+  },
+  "summary": {
+    "all_passed": true
+  }
+}
