@@ -67,7 +67,7 @@ flowchart TB
  
 - **Sidecar** needs a webhook configured in Razorpay and no change to checkout. It arrives after authorization, so it advises and cannot stop that step. Without risk context in `notes`, the missing fields default to zero.
 - **Inline** needs backend integration. Only here can the merchant ask for extra verification or stop an order before the charge. This path has not been run with a live merchant.
-- 
+
 ## 🛫 In plain words
 
 Think of airport security. You are not let through because one person had a good feeling about you. You pass checkpoints, and a written rulebook settles the outcome.
