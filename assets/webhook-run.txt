@@ -1,0 +1,13 @@
+
+VAJRA Razorpay webhook scorecard -> http://localhost:8000/v1/webhooks/razorpay/shop
+-----------------------------------------------------------------------
+PASS  UPI Rs 800.50: 1. valid signed webhook -> shadow verdict     ALLOW via R1_LOW_ALLOW | mode=shadow | pipeline 16.9 ms | round-trip 24.6 ms
+PASS  UPI Rs 800.50: 2. duplicate retry -> byte-identical replay   HTTP 200, replayed=true, bytes identical=True
+PASS  UPI Rs 800.50: 3. tampered amount, same event id -> 409      HTTP 409
+PASS  UPI Rs 800.50: 4. bad signature -> 401                       HTTP 401
+PASS  Card Rs 95,000: 1. valid signed webhook -> shadow verdict    STEP_UP via R3_MEDIUM_STEP_UP | mode=shadow | pipeline 10.5 ms | round-trip 13.8 ms
+PASS  Card Rs 95,000: 2. duplicate retry -> byte-identical replay  HTTP 200, replayed=true, bytes identical=True
+PASS  Card Rs 95,000: 3. tampered amount, same event id -> 409     HTTP 409
+PASS  Card Rs 95,000: 4. bad signature -> 401                      HTTP 401
+-----------------------------------------------------------------------
+8/8 checks passed
