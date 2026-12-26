@@ -472,7 +472,7 @@ def outcome_from(reply, genome):
             "tier": detector["risk_level"], "score": round(float(detector["risk_score"]), 4),
             "critic_verdict": critic["verdict"], "velocity_1h": evidence.get("velocity_1h"),
             "velocity_24h": evidence.get("velocity_24h"), "avg_amount": avg, "ratio": ratio,
-            "guard_fired": "ATO guard" in str(decision.get("reasoning", ""))}
+            "guard_fired": "ATO_GUARD" in str(decision.get("reasoning", ""))}
 
 
 # ----------------------------------------------------------------------------------------------------------
@@ -636,7 +636,7 @@ def run_cohort(arena, cohort, label):
     def one(item):
         index, target = item
         decision = arena.fire(target, f"evt_arena_{label}_coh_{index:02d}").json()["decision"]
-        return decision["action"], decision["triggered_rule"], "ATO guard" in str(decision.get("reasoning", ""))
+        return decision["action"], decision["triggered_rule"], "ATO_GUARD" in str(decision.get("reasoning", ""))
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         results = list(pool.map(one, enumerate(cohort)))

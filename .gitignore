@@ -50,3 +50,8 @@ MONETIZATION_AND_OUTREACH_KIT.md
 data/public/creditcard.csv
 # Large public benchmark datasets
 data/public/
+
+data/public/
+.aegis-state/
+evaluation_results/ulb_full/*.csv
+evaluation_results/ulb_v2/*.csv
