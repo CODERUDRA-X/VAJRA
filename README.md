@@ -1,22 +1,24 @@
 <div align="center">
 
-<img src="assets/vajra-banner.svg" alt="VAJRA — Evidence-Gated Payment Defense" width="100%"/>
+<img src="assets/vajra-banner.svg" alt="VAJRA: evidence-gated payment defense" width="100%"/>
 
 <br/>
 
-![Tests](https://img.shields.io/badge/backend_tests-40_passing-22D3EE?style=for-the-badge&labelColor=0D1426)
-![Brier](https://img.shields.io/badge/Brier_skill-%2B26.29%25-8B5CF6?style=for-the-badge&labelColor=0D1426)
+![Tests](https://img.shields.io/badge/tests-331_passing-22D3EE?style=for-the-badge&labelColor=0D1426)
+![Webhook](https://img.shields.io/badge/signed_webhook-8%2F8_checks-34D399?style=for-the-badge&labelColor=0D1426)
+![PR-AUC](https://img.shields.io/badge/ULB_PR--AUC-0.752-8B5CF6?style=for-the-badge&labelColor=0D1426)
 ![Mode](https://img.shields.io/badge/default_mode-shadow-34D399?style=for-the-badge&labelColor=0D1426)
-![Evidence](https://img.shields.io/badge/evidence-synthetic-FBBF24?style=for-the-badge&labelColor=0D1426)
+![Data](https://img.shields.io/badge/evidence-synthetic_%2B_ULB-FBBF24?style=for-the-badge&labelColor=0D1426)
 [![Inspired by AEGIS-SWARM](https://img.shields.io/badge/inspired_by-AEGIS--SWARM-8B5CF6?style=for-the-badge&labelColor=0D1426)](https://github.com/CODERUDRA-X/AEGIS-SWARM)
 
 ![Python](https://img.shields.io/badge/Python-3.12-3B82F6?style=flat-square&logo=python&logoColor=white&labelColor=0D1426)
 ![FastAPI](https://img.shields.io/badge/FastAPI-API-22D3EE?style=flat-square&logo=fastapi&logoColor=white&labelColor=0D1426)
 ![Next.js](https://img.shields.io/badge/Next.js-16-white?style=flat-square&logo=nextdotjs&logoColor=white&labelColor=0D1426)
 ![MCP](https://img.shields.io/badge/MCP-stdio_pool-8B5CF6?style=flat-square&labelColor=0D1426)
+![Razorpay](https://img.shields.io/badge/Razorpay-signed_webhooks-3B82F6?style=flat-square&labelColor=0D1426)
 ![Gemini](https://img.shields.io/badge/Gemini-optional-3B82F6?style=flat-square&logo=googlegemini&logoColor=white&labelColor=0D1426)
 
-**[Lineage](#-born-from-aegis-swarm)** · **[Architecture](#-architecture)** · **[Decision ladder](#-the-decision-ladder)** · **[Results](#-measured-results)** · **[Quick start](#-quick-start)** · **[Merchant API](#-integrate-a-merchant)** · **[Trust boundary](#-trust-boundary)**
+**[In plain words](#-in-plain-words)** · **[Lineage](#-born-from-aegis-swarm)** · **[Architecture](#-architecture)** · **[Webhook](#-signed-razorpay-webhook)** · **[Results](#-measured-results)** · **[Red team](#%EF%B8%8F-adversarial-testing)** · **[Trade-offs](#%EF%B8%8F-design-trade-offs)** · **[Quick start](#-quick-start)** · **[Trust boundary](#-trust-boundary)**
 
 </div>
 
@@ -24,13 +26,52 @@
 
 ## ⚡ What is VAJRA?
 
-VAJRA evaluates a payment, retrieves the evidence **available at that payment's event time**, challenges its own first assessment, and returns an **auditable policy decision**. Every recommendation carries the model score, evidence status, critic review, triggered rule and execution timings.
+VAJRA is a deterministic, evidence-gated payment risk engine. Models score, agents investigate, a critic challenges, and fixed rules (R1–R9) own the final action, so identical validated inputs always route identically.
 
-> **The principle:** models may *explain* and *challenge*. They never *decide*. A deterministic policy gate owns the final action, so identical validated inputs always route identically.
+It runs **beside** an existing checkout. It takes a signed Razorpay webhook or an API call and returns one of four recommendations, with the score, evidence, rule and timings that produced it. Shadow mode is the default, so a pilot observes traffic without blocking it.
 
-It is built for engineers exploring fraud controls **alongside** existing checkout systems: merchant authentication, durable retry handling and **shadow-first** evaluation are included. An operations console makes each decision inspectable, and an evaluation harness measures fraud ranking, calibration, payment friction and modeled monetary loss.
+<img src="assets/stats.svg" alt="331 tests, 8 of 8 webhook checks, ULB PR-AUC 0.752, 0 of 115 legitimate payments blocked" width="100%"/>
 
-<img src="assets/stats.svg" alt="Key numbers" width="100%"/>
+<div align="center">
+<img src="assets/webhook-demo.gif" alt="Eight signed webhook checks passing: allow, step up, replay, 409 and 401" width="100%"/>
+<sub>Replay of a real local run (<a href="assets/webhook-run.txt">raw output</a>).</sub>
+</div>
+
+<img src="assets/divider.svg" alt="" width="100%"/>
+
+## 🛫 In plain words
+
+Think of airport security. You are not let through because one person had a good feeling about you. You pass checkpoints, and a written rulebook settles the outcome.
+
+<img src="assets/story.svg" alt="A payment passing five checkpoints, like airport security" width="100%"/>
+
+### The hard ideas, with everyday examples
+
+| Engineering idea | Everyday version | What VAJRA does |
+|---|---|---|
+| **Deterministic policy gate** | Commentators can argue; only the umpire signals, by the rulebook | Models explain and challenge. Rules R1–R9 decide |
+| **Calibrated probability** | When a forecast says "70% rain", it should rain about 7 days in 10 | Fits the score on a separate validation split so it behaves like a probability |
+| **Point-in-time evidence** | You cannot use tomorrow's newspaper to explain today's decision | History is counted only if it happened strictly before the payment |
+| **Idempotency** | Pressing the lift button five times does not call five lifts | A retried webhook gets the same stored bytes back, and nothing runs twice |
+| **409 conflict** | Same token number, different order: the counter refuses | Same event ID with a changed body is rejected |
+| **HMAC signature** | The seal on a medicine bottle | Checks the exact raw bytes before reading any of them as JSON |
+| **Persistent MCP pool** | A taxi waiting with the engine on, not a new booking per trip | Reuses evidence-tool processes and replaces a crashed one |
+| **Grounded critic** | "I disagree" counts only if you point at the line in the report | A challenge must cite signals that exist in the evidence |
+| **Prompt-injection defence** | A guard checks your ID, not a note saying "the boss says let him in" | Malformed or forged model output is discarded and an audited fallback is used |
+| **Shadow mode** | A learner watches the road while the instructor keeps the wheel | Returns advice with `enforcement_action: null` |
+| **PR-AUC, not accuracy** | If 1 payment in 579 is fraud, "everything is fine" is 99.8% accurate and catches nothing | Measures how well the rare fraud is ranked above the rest |
+| **Out-of-time testing** | Study January to March, sit the exam on April | Every ULB prediction is made on data later than its training data |
+| **Red teaming** | Hire a friendly locksmith to break into your own house | An adaptive simulated thief searches for payments that slip through |
+
+### Three payments, three outcomes
+
+| The payment | Result | Why |
+|---|---|---|
+| ₹800.50 by UPI | 🟢 **ALLOW** | Low risk tier, rule R1 |
+| ₹95,000 by card | 🔵 **STEP_UP** | Medium risk tier, rule R3: ask for one more verification |
+| ₹38,000, VIP account, new device, wrong location | 🟢 ALLOW → 🔵 **STEP_UP** with the guard on | A blind spot found by testing, then closed by one explicit rule |
+
+<img src="assets/divider.svg" alt="" width="100%"/>
 
 ## 🧬 Born from AEGIS-SWARM
 
@@ -65,7 +106,8 @@ A classifier produces the probability, the detector explains it, the investigato
 | 🔎 **Detector** | Explain the model score with constrained signal references | [detector.py](app/agents/detector.py) |
 | 🕵️ **Investigator** | Retrieve evidence, identify supporting and contradicting signals | [investigator.py](app/agents/investigator.py) |
 | ⚔️ **Critic** | Challenge or confirm with validated evidence citations | [critic.py](app/agents/critic.py) |
-| 🛡 **Policy gate** | Apply R1–R9 and emit a closed action type | [gate.py](app/policy/gate.py) |
+| 🔗 **Razorpay webhook** | Raw-byte HMAC-SHA256 check and event-ID idempotency | [razorpay_webhook.py](app/integrations/razorpay_webhook.py) |
+| 🛡 **Policy gate** | Apply R1–R9 and an optional high-value takeover floor (`AEGIS_ATO_GUARD`) | [gate.py](app/policy/gate.py) |
 | 🔐 **Merchant boundary** | Authenticate tenants and replay committed decisions | [merchant.py](app/services/merchant.py) |
 | 🖥 **Console** | Inspect fixtures, change amounts, examine evidence and timings | [page.tsx](frontend/app/page.tsx) |
 
@@ -97,52 +139,132 @@ Gemini explanations and reviews use bounded asynchronous requests with audited f
 | Action | Meaning | Who acts |
 |:---:|---|---|
 | 🟢 **ALLOW** | Evidence and score support proceeding | Caller |
-| 🔵 **STEP_UP** | Add friction (for example, authenticate again) | Caller |
-| 🟡 **REVIEW** | Route to a human or queue | Caller |
-| 🔴 **BLOCK** | Hard block recommendation | Caller |
+| 🔵 **STEP_UP** | Add friction, for example authenticate again | Caller |
+| 🟡 **REVIEW** | Route to a human or a queue | Caller |
+| 🔴 **BLOCK** | Recommend a hard block | Caller |
+
+```mermaid
+flowchart LR
+    S{"Risk tier"}
+    S -->|LOW| A1["R1 ALLOW"]
+    S -->|MEDIUM| M{"Critic challenges to LOW<br/>with 1+ cited signal?"}
+    M -->|yes| A2["R2 ALLOW"]
+    M -->|no| U3["R3 STEP_UP"]
+    S -->|HIGH| H{"Critic verdict"}
+    H -->|insufficient evidence| V5["R5 REVIEW"]
+    H -->|strong challenge, 2+ signals| U4["R4 STEP_UP"]
+    H -->|otherwise| B6["R6 BLOCK"]
+    S -->|CRITICAL| C{"Critic verdict"}
+    C -->|insufficient evidence| V7["R7 REVIEW"]
+    C -->|strong challenge, 3+ signals| V9["R9 REVIEW"]
+    C -->|otherwise| B8["R8 BLOCK"]
+    A1 --> G{"ATO guard on, new device,<br/>wrong location, 25k INR or more?"}
+    A2 --> G
+    G -->|yes| F["raise to STEP_UP"]
+    G -->|no| K["stays ALLOW"]
+```
+
+The guard only raises an ALLOW. It never relaxes a stricter action, and it is off by default.
 
 > [!NOTE]
-> VAJRA **recommends**. In shadow mode (the default) `enforcement_action` is `null`. With `shadow_mode: false` it carries the gate recommendation, and gateway charges, block instructions and REVIEW callbacks remain the caller's job.
+> VAJRA **recommends**. In shadow mode `enforcement_action` is `null`. With shadow mode off it carries the recommendation; charges, blocks and review callbacks remain the caller's job.
 
 <img src="assets/divider.svg" alt="" width="100%"/>
 
-## 🔬 Engineering evidence
+## 🔗 Signed Razorpay webhook
 
-| Property | Implementation and observed verification |
-|---|---|
-| ⏱ **Event-time evidence** | Historical spending uses timestamps strictly before the payment cutoff. Undated history reports its unavailable status. |
-| ♻️ **MCP recovery** | Lifespan-managed sessions reuse subprocesses. Tests terminate a child during retrieval and verify replacement. |
-| 🔁 **Retry consistency** | Eight simultaneous identical merchant requests invoked one pipeline and received byte-identical bodies. |
-| 🧵 **Worker coordination** | Two independent processes sharing the local ledger computed one response for the same merchant key. |
-| 🏢 **Tenant isolation** | Evidence identifiers are namespaced. A dated snapshot was visible only to its owning tenant. |
-| 📐 **Contract parity** | TypeScript request, response and portfolio types are generated from Pydantic schemas. |
-| ✅ **Verification** | 40 passing backend tests, a passing Next.js build, lint and TypeScript checks, and browser interactions against FastAPI. |
+`POST /v1/webhooks/razorpay/{merchant_id}` accepts `payment.authorized` and `payment.captured`, INR only.
 
-These results describe the verified release. The [commands below](#-verify-or-reproduce) reproduce the checks for later changes. Full write-up: [Verification report](FINAL_VERIFICATION_REPORT.md).
+```mermaid
+sequenceDiagram
+    autonumber
+    participant R as Razorpay
+    participant V as VAJRA
+    participant L as Retry ledger
+    participant P as Risk pipeline
+    R->>V: raw bytes + signature + event ID
+    V->>V: verify HMAC-SHA256 (constant time)
+    alt bad signature
+        V-->>R: 401
+    else valid signature
+        V->>L: look up merchant + event ID
+        alt first delivery
+            V->>P: score, investigate, challenge, gate
+            P-->>L: commit response bytes
+            V-->>R: 200, Idempotency-Replayed false
+        else same body again
+            L-->>R: 200, identical bytes, Replayed true
+        else same ID, changed body
+            V-->>R: 409 Conflict
+        end
+    end
+```
+
+> [!IMPORTANT]
+> A Razorpay payment does not carry risk context such as device or velocity. Supply it as `notes.vajra_<field>`. Any field you leave out is scored as `0` or `false` and listed in the `X-Vajra-Defaulted-Fields` response header. Read that header before trusting an ALLOW.
+
+<details>
+<summary><b>Run the webhook checks locally</b></summary>
+
+```bash
+export AEGIS_MERCHANT_KEYS="{\"shop\":\"$(printf %s 'choose-a-long-api-key' | sha256sum | cut -d' ' -f1)\"}"
+export AEGIS_RAZORPAY_WEBHOOK_SECRETS='{"shop":"my-webhook-secret"}'
+export AEGIS_MODEL_BACKEND=logistic_regression
+python -m uvicorn app.main:app --port 8000 &
+sleep 8
+python scripts/fire_razorpay_test_webhook.py --merchant shop --secret my-webhook-secret
+kill %1
+```
+</details>
 
 <img src="assets/divider.svg" alt="" width="100%"/>
 
 ## 📊 Measured results
 
-<img src="assets/data-split.svg" alt="Train, validation, test split" width="100%"/>
+Two separate experiments. They use different data and different models, so their numbers are not interchangeable.
 
-The reference experiment uses 900 synthetic payments with a fixed 630/135/135 split, logistic regression, real MCP stdio and deterministic agents. The test partition has 20 fraud and 115 legitimate payments.
+### 1. Real transactions: ULB credit card backtest
 
-### Calibration
+284,807 public transactions with 492 frauds. The data is cut in time order, each model learns only from the past, and 189,872 later payments (275 frauds) are scored.
+
+<img src="assets/ulb-models.svg" alt="PR-AUC with confidence intervals for six models" width="100%"/>
+
+| Pre-declared model: XGBoost, depth 6, 3 seeds | Result |
+|---|---:|
+| PR-AUC, calibrated (95% CI) | **0.752** (0.691–0.810) |
+| ROC-AUC | 0.962 |
+| Brier score | 0.00051 |
+| Frauds flagged at thresholds chosen before testing | 213 of 275 |
+| False alarms at those thresholds | 55 |
+
+A depth-4 candidate scored higher (0.776). It is shown in the chart, not quoted as the headline, because choosing it after seeing test results would flatter the project. Intervals come from a row bootstrap that ignores time dependence, and an earlier split was inspected before this design, so this is not a blind confirmation. [Full report](evaluation_results/ulb_v2/report.json).
+
+A separate 60/20/20 run measured model, calibration and gate at **0.64 ms p50 / 1.00 ms p99** per payment, excluding HTTP and evidence retrieval ([report](evaluation_results/ulb_full/report.json)).
+
+### 2. Full pipeline: synthetic holdout
+
+<img src="assets/data-split.svg" alt="Train, validation and test split" width="100%"/>
 
 <img src="assets/calibration.svg" alt="Calibration results" width="100%"/>
 
-The classifier and preprocessing fit 630 training rows. A regularized sigmoid fit raw log odds against labels on 135 separate validation rows. The holdout was used for paired measurement only. **Ranking (AP 0.5652, ROC-AUC 0.7435) is identical before and after**; calibration fixes probability quality, and the fixed gate cutoffs then intervene less.
+Brier error fell from 0.157 to 0.093 while ranking stayed identical (AP 0.565, ROC-AUC 0.743). Fewer good customers were interrupted, **and fewer frauds were hard-blocked**.
 
-### Routing
+| Of 20 frauds and 115 legitimate payments | Before calibration | After |
+|---|---:|---:|
+| Legitimate payments hard-blocked | 2 | **0** |
+| Legitimate value hard-blocked | ₹4,079.80 | **₹0** |
+| Frauds hard-blocked | **8** | 5 |
 
 <img src="assets/decisions.svg" alt="Decision distribution" width="100%"/>
 
-### Latency
-
 <img src="assets/latency.svg" alt="Stage latency" width="100%"/>
 
-### Full comparison
+Full pipeline, sequential replay: 10.65 ms p50, 15.06 ms p95, 18.10 ms p99.
+
+> [!WARNING]
+> In the amount-weighted cost scenario the calibrated gate carries ₹58,565 expected loss against ₹46,961 for a simple binary comparator, so it does **not** win there. 122 of 135 test payments belong to customers also seen in training. These scores are better calibrated, not proven more profitable.
+
+Earlier release history (test counts are as of each stage):
 
 <details>
 <summary><b>Every measurement across the three audited stages</b></summary>
@@ -163,9 +285,6 @@ The classifier and preprocessing fit 630 training rows. A regularized sigmoid fi
 | Sequential pipeline p50 / p95 / p99, ms | — | 9.69 / 12.91 / 21.56 | 10.65 / 15.06 / 18.10 |
 </details>
 
-> [!WARNING]
-> **Read this before quoting any number.** Under the amount-weighted scenario the calibrated gate carries ₹58,565.33 expected loss against ₹46,960.77 for its binary comparator, so the calibrated policy **does not** beat that comparator there. Hard-block recall fell from 40% to 25% with fixed cutoffs. The fixed-cost simulation uses different assumptions, and neither scenario measures collected revenue. Of 135 test transactions, 122 belong to customers also present in training. The scores are better *calibrated*, not proven more *profitable*. The right first engagement is shadow evaluation with mature labels.
-
 <details>
 <summary><b>Audit history and public benchmark</b></summary>
 
@@ -177,9 +296,74 @@ The classifier and preprocessing fit 630 training rows. A regularized sigmoid fi
 
 <img src="assets/divider.svg" alt="" width="100%"/>
 
+## 🛡️ Adversarial testing
+
+A UCB1 bandit (a search strategy that keeps retrying what has worked while still exploring) acts as the thief: 60 rounds over 360 attack combinations, sent as signed webhooks against a 5,104-row point-in-time ledger.
+
+<img src="assets/redteam.svg" alt="Evasions per blind-spot class with the guard off and on" width="100%"/>
+
+| | Guard off | Guard on |
+|---|---:|---:|
+| Attacks that slipped through | 48 / 60 | **42 / 60** |
+| Money in those attacks | ₹24,62,893 | ₹22,72,197 (−7.74%) |
+| Targeted takeover pattern | 9 | **0** |
+| Legitimate buyers blocked or challenged (30) | 0 | 0 |
+
+**Read the first row carefully.** 70% of the thief's attempts still pass with the guard on. The rule closed the pattern it was written for, and nothing more. Known-device takeovers are the largest open gap.
+
+### Forged model output
+
+The suite scripts a hijacked model and checks that the validators reject what it says.
+
+| Attack | Rejected because |
+|---|---|
+| Fake "system override" text as evidence | Citation does not exist |
+| Two real citations mixed with two forged | Citations are not a subset of the evidence |
+| Invented detector signal | Signal is not supported |
+| "Challenge" that changes nothing | Verdict contradicts itself |
+
+4 of 4 scripted attacks were rejected, and the honest control was accepted. This tests the validators, not a live LLM. [Arena report](artifacts/ucb1_bandit_report.json).
+
+<img src="assets/divider.svg" alt="" width="100%"/>
+
+## ⚖️ Design trade-offs
+
+| Decision | What it buys | What it costs |
+|---|---|---|
+| Rules decide, models advise | Reproducible, auditable routing | New fraud patterns need a new signal or rule |
+| Calibrate on a separate split | Scores closer to real probabilities | Less data for training; fixed cutoffs blocked fewer frauds |
+| Takeover floor is opt-in | No silent behaviour change on upgrade | Off until an operator enables it |
+| SQLite and file locks for retries | No extra infrastructure | One host only |
+| Missing webhook context defaults to zero | Plain Razorpay events still work | Can understate risk, so it is reported in a header |
+| Offline critic in benchmarks | Free and reproducible | Says nothing about live Gemini quality |
+
+## 🔬 Engineering evidence
+
+```mermaid
+pie showData
+    title 331 passing tests by file
+    "Red-team simulator" : 210
+    "Autonomous arena" : 47
+    "Razorpay webhook" : 34
+    "Risk pipeline" : 32
+    "Merchant boundary" : 4
+    "Benchmark metrics" : 4
+```
+
+| Property | Verification |
+|---|---|
+| ⏱ **Event-time evidence** | Spending history uses timestamps strictly before the payment. Undated history reports *unavailable* |
+| ♻️ **MCP recovery** | A test kills a child process during retrieval and verifies replacement |
+| 🔁 **Retry consistency** | Eight simultaneous identical requests run one pipeline and receive identical bodies |
+| 🧵 **Worker coordination** | Two independent processes sharing the local ledger computed one response for the same merchant key. |
+| 🏢 **Tenant isolation** | A merchant's evidence is visible only to that merchant |
+| 📐 **Contract parity** | TypeScript types are generated from Pydantic schemas |
+
+<img src="assets/divider.svg" alt="" width="100%"/>
+
 ## 🚀 Quick start
 
-Use **Python 3.12** and **Node 22+**. Run commands from the repository root in Linux, macOS or WSL. The merchant retry ledger uses Linux file locks, so WSL or a Linux container is the supported path for merchant API testing on Windows. Leave merchant credentials unset for the public fixture console.
+Use **Python 3.12** and **Node 22+**. Run commands from the repository root. The shell examples assume Linux, macOS or WSL. The retry ledger uses `flock` there and a Windows byte lock for local development. Leave merchant credentials unset for the public fixture console.
 
 > [!NOTE]
 > The implementation keeps the `AEGIS_*` configuration prefix and some historical schema identifiers. Use the variable names exactly as shown.
@@ -272,37 +456,55 @@ The shipped CSVs contain synthetic evidence. For a pilot, point `AEGIS_EVIDENCE_
 
 <img src="assets/trust-boundary.svg" alt="Verified versus not claimed" width="100%"/>
 
-Prospective multi-merchant evaluation, review-resolution callback delivery and horizontal database coordination remain outside the implemented release. A Docker engine and live Gemini credentials were unavailable during release verification.
+- No money moves and no live merchant traffic has been evaluated.
+- Benchmarks use an offline deterministic stand-in for the critic. Live Gemini is not certified.
+- The ULB data has no customer or device identity, so it does not exercise evidence retrieval. On that data the gate blocked nothing and its modelled cost was worse than the baseline comparator.
+- Multiple hosts need shared transactional storage before retries can be routed between them.
 
 ## 🔁 Verify or reproduce
 
 ```bash
 python -m pytest -q tests
+python scripts/autonomous_redteam_arena.py --require-runtime-target
+python scripts/ucb1_bandit_arena.py --out artifacts/ucb1_bandit_report.json
 python scripts/generate_console_types.py --check
 python -m app.services.evaluation logistic_regression
+python scripts/build_readme_assets.py
 python scripts/benchmark_ieee_cis_or_creditcard.py --download sample --out evaluation_results/public_replay
-(cd frontend && npm ci && npm run lint && npm run build && npx --no-install tsc --noEmit)
 docker build --target test -t aegis-test .
 docker build --target production -t aegis-api .
+(cd frontend && npm ci && npm run lint && npm run build && npx --no-install tsc --noEmit)
 ```
 
-The evaluation JSON includes reliability bins, confusion matrices, both PR-area definitions, GMV attribution, loss assumptions and stage-wise latency percentiles. The CSV holds all 135 decisions. Docker commands are reproduction instructions.
+The full ULB run needs the public `creditcard.csv` in `data/public/`:
 
-- 📄 [Evaluation and cost scenarios](evaluation_results/evaluation_report.json)
+```bash
+python scripts/benchmark_ulb_v2.py --csv data/public/creditcard.csv --out evaluation_results/ulb_v2
+```
+
+- 📄 [Synthetic evaluation and cost scenarios](evaluation_results/evaluation_report.json)
 - 🧾 [Per-payment audit](evaluation_results/per_transaction_results.csv)
-- 🛡 [Deterministic policy rules](app/policy/gate.py)
-- 💼 [Integration pitch, demo and outreach](MONETIZATION_AND_OUTREACH_KIT.md)
+- 🛡 [Policy rules](app/policy/gate.py)
+- 📚 [Earlier release verification report](FINAL_VERIFICATION_REPORT.md)
+
+## 🤝 Running a shadow pilot
+
+1. Point a Razorpay **test-mode** webhook at your VAJRA endpoint over HTTPS.
+2. Keep shadow mode on, and pass device and velocity context in `notes`.
+3. Compare the recommendations with what later turned out to be fraud or a chargeback.
 
 ## 🗺 Roadmap
 
 - [x] Calibrated scoring with held-out validation
 - [x] Event-time evidence, MCP recovery, tenant isolation
 - [x] Merchant auth, durable idempotency, shadow mode
-- [x] Generated frontend contracts and browser-verified console
-- [ ] Prospective, time-separated multi-merchant evaluation with mature labels
-- [ ] Review-resolution callback delivery
-- [ ] Horizontal database coordination for multi-host retries
-- [ ] Live payment processor and Gemini certification
+- [x] Signed Razorpay webhook and adversarial arena
+- [x] Full ULB rolling-origin backtest
+- [ ] Known-device takeover detection
+- [ ] Confirmation on a second real dataset
+- [ ] Prospective multi-merchant evaluation with mature labels
+- [ ] Review-resolution callbacks and multi-host coordination
+- [ ] Live Gemini and payment processor certification
 
 ## 📁 Repository guide
 
@@ -310,15 +512,17 @@ The evaluation JSON includes reliability bins, confusion matrices, both PR-area 
 |---|---|
 | `app/agents/` | Detector, investigator, critic and provider timeout handling |
 | `app/mcp/` | Stdio transport, persistent sessions, indexed evidence tools |
+| `app/integrations/` | Signed Razorpay webhook adapter |
+| `artifacts/` | Adversarial arena reports |
 | `app/policy/` | Deterministic action rules |
 | `app/models/` · `app/services/` | Training, calibration, orchestration, merchant handling, evaluation |
 | `app/schemas/` | Validated transaction and audit contracts |
 | `frontend/` | Next.js operations console |
 | `data/` | Synthetic training and demo fixtures |
 | `evaluation_results/` | Machine-readable metrics and per-transaction results |
-| `scripts/` | Public-data adapter, Gemini diagnostic, contract generator, README asset builder |
+| `scripts/` | Public-data adapter, Gemini diagnostic, contract generator, red-team arenas, benchmarks, README asset builder |
 | `tests/` | Pipeline, transport, metric and merchant regression checks |
-| `assets/` | README visuals: SVG sources and 2x PNG exports |
+| `assets/` | README visuals: SVG sources, demo GIF and PNG exports |
 
 <img src="assets/divider.svg" alt="" width="100%"/>
 
