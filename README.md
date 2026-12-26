@@ -39,6 +39,35 @@ It runs **beside** an existing checkout. It takes a signed Razorpay webhook or a
 
 <img src="assets/divider.svg" alt="" width="100%"/>
 
+## 📦 What it is, and what it is not
+ 
+VAJRA is a **backend payment-risk decision API with a webhook sidecar**. Think of ABS in a car: the driver never opens an ABS app; it works behind the pedal.
+ 
+| Is VAJRA... | Answer |
+|---|---|
+| A backend API and webhook service? | **Yes.** This is the product |
+| A multi-stage agent pipeline? | **Yes, inside.** Fixed rules still make the decision |
+| A web console? | **Yes, for operators**, not for shoppers |
+| A new LLM? | No. A small calibrated classifier scores; Gemini is optional |
+| A mobile or desktop app? | No |
+ 
+### Two ways to plug it in
+ 
+```mermaid
+flowchart TB
+    subgraph A["A. Shadow sidecar: observe"]
+        direction LR
+        P1["Payment authorized"] --> W["Razorpay webhook"] --> V1["VAJRA"] --> L["Recommendation recorded"]
+    end
+    subgraph B["B. Inline API: act before charging"]
+        direction LR
+        C["Checkout backend"] --> V2["VAJRA"] --> D["ALLOW, STEP_UP, REVIEW or BLOCK"] --> C2["Merchant acts"]
+    end
+```
+ 
+- **Sidecar** needs a webhook configured in Razorpay and no change to checkout. It arrives after authorization, so it advises and cannot stop that step. Without risk context in `notes`, the missing fields default to zero.
+- **Inline** needs backend integration. Only here can the merchant ask for extra verification or stop an order before the charge. This path has not been run with a live merchant.
+- 
 ## 🛫 In plain words
 
 Think of airport security. You are not let through because one person had a good feeling about you. You pass checkpoints, and a written rulebook settles the outcome.
